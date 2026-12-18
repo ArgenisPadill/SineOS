@@ -18,6 +18,17 @@ Todos los cambios relevantes de SineOS se documentan en este archivo.
 
 ## [Unreleased]
 
+### Actualización del entorno local SineOS Office y Podman — 2026-12-18
+
+- Registrado el uso actual de Windows mediante un único escritorio remoto completo; se retiraron los lanzadores individuales de Word, Excel y PowerPoint de Debian y se conservaron los accesos de LibreOffice y ONLYOFFICE.
+- Retirada la aplicación web de Google Meet instalada en Chromium; Chromium permanece.
+- Retirados de Podman tres contenedores Windows de recuperación detenidos; se conservaron sus carpetas de discos de recuperación. La captura actual muestra un solo contenedor Windows, `sineos-office-windows`, detenido al momento de la consulta.
+- La configuración local del invitado Windows usa 4 GiB y 2 CPU; el límite de CPU de Podman también queda en 2 vCPU.
+- Añadido al lanzador local FreeRDP el reenvío de audio de salida, micrófono y cámara. La detección del hardware en Debian fue observada; comprobar estos dispositivos dentro de Windows después de reconectar sigue **PENDING**.
+- En la captura `podman ps -a`, Uptime Kuma no estaba presente y los contenedores de PostgreSQL, Open WebUI y Stirling PDF estaban detenidos. Se conserva su definición Compose para Uptime Kuma, pero README deja de presentarlo como servicio desplegado.
+- [Registro operativo del 18-12-2026](Documentation/Operations/SineOS-Office-Workstation-Update-2026-12-18.md). La limpieza de aplicaciones Windows fue realizada por el usuario; la selección exacta y sus efectos no se midieron. El Bluetooth de la laptop no se ha pasado a Windows.
+- Este cambio es documental y **no certifica ni descongela** el piloto SineOS Office.
+
 ### Seguridad #2 / TD-010 — NNP de Ollama — 2026-10-22
 
 - Aplicado manualmente `NoNewPrivileges=yes` al servicio systemd del sistema `ollama.service`, cuenta `ollama:ollama`, mediante `90-sineos-nnp.conf` (`root:root`, `0644`).

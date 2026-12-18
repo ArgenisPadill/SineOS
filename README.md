@@ -399,17 +399,17 @@ Componentes validados o funcionales:
 
 ## Servicios locales y monitoreo
 
-| Componente | Ejecución | Acceso host |
+| Componente | Estado observado el 18-12-2026 | Acceso configurado |
 |---|---|---|
-| PostgreSQL 18 | Podman rootless, manual | `127.0.0.1:5432` |
-| Open WebUI | Podman rootless | `127.0.0.1:3000` |
-| Stirling PDF | Podman rootless, manual | `127.0.0.1:8080` |
-| Uptime Kuma | Podman rootless, manual | `127.0.0.1:3001` |
-| Ollama 0.34.0 | host | `*:11434`, protegido por nftables |
-| DNSCrypt | host | `127.0.2.1:53` |
-| Tor | host, en revisión | `127.0.0.1:9050` |
+| PostgreSQL 18 | `sineos-postgres`: detenido (`Exited (0)`) | `127.0.0.1:5432` |
+| Open WebUI | `sineos-open-webui`: detenido (`Exited (0)`) | `127.0.0.1:3000` |
+| Stirling PDF | `sineos-stirling-pdf`: detenido (`Exited (0)`) | `127.0.0.1:8080` |
+| Uptime Kuma | Sin contenedor en Podman; definición Compose conservada | `127.0.0.1:3001` (configurado, no activo) |
+| Ollama 0.34.0 | Servicio del host; no comprobado en esta captura de Podman | `*:11434`, protegido por nftables |
+| DNSCrypt | Servicio del host; no comprobado en esta captura de Podman | `127.0.2.1:53` |
+| Tor | Servicio del host, en revisión; no comprobado en esta captura de Podman | `127.0.0.1:9050` |
 
-Uptime Kuma usa la red `sineos-monitoring`. Stirling PDF se comprueba directamente en esa red; Open WebUI y PostgreSQL usan scripts Push desde el host. Las URLs Push permanecen fuera de Git en `~/.config/sineos/monitoring/`.
+La captura de `podman ps -a` también mostró un contenedor Windows `sineos-office-windows` detenido (`Exited (0)`) y un contenedor auxiliar de pruebas de Stirling detenido. Uptime Kuma no estaba presente; su archivo `Containers/stacks/uptime-kuma/compose.yaml` permanece versionado como configuración disponible, no como servicio desplegado. Las URL y los detalles de los monitores Push son históricos y no demuestran que Uptime Kuma siga operativo.
 
 El procedimiento completo de recuperación ante desastre validado está documentado en `Documentation/Recovery/Disaster-Recovery.md`.
 
@@ -421,7 +421,7 @@ El [roadmap maestro](Documentation/Operations/Project-Roadmap.md) y [issue #4](h
 
 Se incorpora **SLDE**, SineOS Laboratory & Development Environment, con 16 módulos *propuestos*, **sin implementar ni instalar**, documentados en [SLDE-Planning](Documentation/Architecture/SLDE-Planning.md) y [issue #3](https://github.com/ArgenisPadill/SineOS/issues/3).
 
-El [estudio de compatibilidad](Documentation/Architecture/Office-Compatibility-Planning.md) de Word/Excel originó, posteriormente, un **piloto local funcional de Office** (17-10-2026): Windows 11 + Office LTSC 2024 aislados mediante Podman/QEMU-KVM y aplicaciones Word/Excel/PowerPoint mostradas en XFCE mediante FreeRDP 3.32.1. Se validó el intercambio Samba y DOCX mediante Thunar; quedan pendientes gestión RAIL, copias restaurables, permisos, rendimiento y certificación. Consultar el [registro técnico y de reanudación](Documentation/Operations/SineOS-Office-Pilot-2026-10-17.md) y [issue #7](https://github.com/ArgenisPadill/SineOS/issues/7). **Esto no equivale a un componente SLDE implementado ni modifica el roadmap vigente.**
+El [estudio de compatibilidad](Documentation/Architecture/Office-Compatibility-Planning.md) de Word/Excel originó, posteriormente, un **piloto local funcional de Office** (17-10-2026): Windows 11 + Office LTSC 2024 aislados mediante Podman/QEMU-KVM y aplicaciones Word/Excel/PowerPoint mostradas en XFCE mediante FreeRDP 3.32.1. Se validó el intercambio Samba y DOCX mediante Thunar; quedan pendientes gestión RAIL, copias restaurables, permisos, rendimiento y certificación. Consultar el [registro técnico y de reanudación](Documentation/Operations/SineOS-Office-Pilot-2026-10-17.md) y [issue #7](https://github.com/ArgenisPadill/SineOS/issues/7). **Esto no equivale a un componente SLDE implementado ni modifica el roadmap vigente.** El [estado local del 18-12-2026](Documentation/Operations/SineOS-Office-Workstation-Update-2026-12-18.md) registra que el uso actual se hace desde el escritorio completo de Windows, se retiraron los accesos directos individuales de Office en Debian y se conservaron los de LibreOffice/ONLYOFFICE. El reenvío de cámara y audio se configuró en FreeRDP y sigue pendiente de validación en una nueva conexión.
 
 Los proyectos planeados no sustituyen [deuda técnica](Documentation/Operations/Technical-Debt.md) ni evidencias de validación. La operación y los servicios actuales no se alteran por esta decisión documental.
 

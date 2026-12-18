@@ -137,6 +137,9 @@ Planeación pendiente de dos instancias de automatización (n8n local y n8n exte
 ### SineOS-Office-Pilot-Frozen-2026-10-21.md
 [Decisión vigente de congelamiento](Operations/SineOS-Office-Pilot-Frozen-2026-10-21.md): **piloto local operativo, no certificado ni integrado completamente**; escritorio RDP único principal, RemoteApp experimental, evidencia, límites, respaldos y pendientes #7–#9.
 
+### SineOS-Office-Workstation-Update-2026-12-18.md
+Estado observado del escritorio local y de Podman, cambios de acceso a Windows, accesos directos conservados, recursos asignados y reenvío de cámara/audio con validación pendiente. Es un apéndice operativo del piloto congelado; no lo certifica ni lo descongela.
+
 ### SineOS-Office-Pilot-2026-10-17.md
 Corte operativo verificable del piloto Office: arquitectura y versiones observadas, integración WinApps/FreeRDP/Podman, lanzadores, asociaciones Thunar, evidencia de pruebas, límites, riesgos, runbook de diagnóstico y orden de reanudación. **Piloto local, no certificado; sin secretos ni datos académicos.**
 
