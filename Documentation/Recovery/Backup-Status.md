@@ -5,12 +5,12 @@ Este archivo es actualizado únicamente por el flujo de respaldo validado.
 ## Último respaldo validado
 
 ```text
-Estado: VALIDADO
-Fecha: 01-10-2026
-Tag: SineOsBackups-011026-0101
-Snapshot Restic: 9ec723e9
-Commit del evento: 01302b9c63647a48f253593f68244cae5806b5be
-Sincronización GitHub: VALIDADA
+Estado: VALIDADO TÉCNICAMENTE / CIERRE GIT PENDIENTE
+Fecha: 18-12-2026
+Tag: SineOsBackups-181226-2303
+Snapshot Restic: a0feef40
+Commit del evento: PENDIENTE DE COMMIT A
+Sincronización GitHub: PENDIENTE DE COMMIT B
 ```
 
 ## Regla de validación
