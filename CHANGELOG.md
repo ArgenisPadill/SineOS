@@ -19,6 +19,14 @@ Todos los cambios relevantes de SineOS se documentan en este archivo.
 
 ## [Unreleased]
 
+### Ajuste local del kernel, Podman y Windows — 2026-12-19
+
+- Documentada la actualización del invitado Windows para el trabajo académico: 8 GiB, 4 CPU, renderizado Helios por Intel Iris Xe y arranque verificado; Solid Edge y Teams simultáneos quedan pendientes de prueba y el piloto sigue sin certificación.
+- Registrados el kernel Debian 7.3.4 con 6.12.122 conservado como respaldo, la limpieza de kernels antiguos y la retirada de entradas UEFI obsoletas; tras reiniciar, Debian inició sin el aviso EFI.
+- El respaldo validado del 18-12-2026 ya está registrado en [Backup-Status.md](Documentation/Recovery/Backup-Status.md): `SineOsBackups-181226-2303`, snapshot `a0feef40`. No se declara que esa copia incluya los cambios posteriores del 19-12.
+- Evidencia y límites: [actualización operativa local del 19-12](Documentation/Operations/SineOS-Office-Workstation-Update-2026-12-18.md). No se versionaron Compose local, credenciales, imágenes ni datos privados.
+
+
 ### Actualización del entorno local SineOS Office y Podman — 2026-12-18
 
 - Registrado el uso actual de Windows mediante un único escritorio remoto completo; se retiraron los lanzadores individuales de Word, Excel y PowerPoint de Debian y se conservaron los accesos de LibreOffice y ONLYOFFICE.
