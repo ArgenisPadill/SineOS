@@ -33,7 +33,7 @@ El adaptador Bluetooth interno de la laptop no se ha pasado a Windows. Windows n
 
 ## Inventario Podman observado
 
-En la misma consulta de solo lectura, PostgreSQL, Open WebUI y el contenedor principal de Stirling PDF aparecieron detenidos (`Exited (0)`). No se encontró un contenedor de Uptime Kuma. La definición `Containers/stacks/uptime-kuma/compose.yaml` continúa en Git como configuración disponible, pero no representa un servicio desplegado. También apareció un contenedor auxiliar detenido de pruebas de Stirling; no se considera un servicio activo.
+En la misma consulta de solo lectura, PostgreSQL, Open WebUI y el contenedor principal de Stirling PDF aparecieron detenidos (`Exited (0)`). No se encontró un contenedor de Uptime Kuma. Uptime Kuma fue retirado después de esta captura y ya no forma parte de la instalación vigente. También apareció un contenedor auxiliar detenido de pruebas de Stirling; no se considera un servicio activo.
 
 ## Límites del registro
 

@@ -36,7 +36,6 @@ Open WebUI
 Obsidian / Knowledge Vault
 Miyo
 Stirling PDF
-Uptime Kuma
 nftables
 Proton VPN
 DNSCrypt
@@ -124,7 +123,6 @@ Pendientes principales actuales:
 - TD-017: templates técnicos del Vault;
 - TD-018: validación final de seguridad asistida por agente;
 - TD-019: permisos de Stirling PDF;
-- TD-024: ownership Uptime Kuma durante restore;
 - TD-025: portabilidad de `sineos-audit.sh`.
 
 ## Huecos de reproducibilidad/documentación todavía reales

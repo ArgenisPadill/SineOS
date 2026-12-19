@@ -156,7 +156,6 @@ El valor de 24 horas no se considera una garantía vigente mientras no exista un
 | Componente | Tratamiento |
 |---|---|
 | Open WebUI data | backup periódico |
-| Uptime Kuma data | backup periódico |
 | Stirling PDF configuración/datos relevantes | backup según necesidad |
 | configuración XFCE no totalmente versionada | backup mientras no sea 100 % reproducible |
 
@@ -606,7 +605,7 @@ Knowledge Vault                      VALIDADO / TD-004 CERRADO
 PostgreSQL backup + restore          TD-003 CERRADO
 Disaster Recovery                    VALIDADO / TD-016 CERRADO
 Open WebUI                           RESTORE FUNCIONAL VALIDADO
-Uptime Kuma                          RESTORE FUNCIONAL VALIDADO
+Uptime Kuma                          RETIRADO (2026-12-18)
 Stirling PDF                         RESTORE FUNCIONAL VALIDADO
 Automatización SineOS Mantenimiento  VALIDADA / TD-023 CERRADO
 Snapshots Btrfs/Snapper              ROLLBACK, NO BACKUP
@@ -614,6 +613,5 @@ Snapshots Btrfs/Snapper              ROLLBACK, NO BACKUP
 
 ## Próximos pasos
 
-1. incorporar al flujo automatizado la normalización de ownership detectada en Uptime Kuma (TD-024);
-2. medir el crecimiento del repositorio antes de aplicar prune;
-3. evaluar una copia cifrada off-site cuando sea viable.
+1. medir el crecimiento del repositorio antes de aplicar prune;
+2. evaluar una copia cifrada off-site cuando sea viable.

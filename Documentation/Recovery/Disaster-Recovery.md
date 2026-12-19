@@ -12,6 +12,8 @@ Entorno: QEMU/KVM
 
 Este procedimiento fue validado mediante una reconstrucción real de SineOS en un sistema Debian limpio, asumiendo que el equipo principal no puede utilizarse, los snapshots locales no están disponibles y el almacenamiento original puede haberse perdido.
 
+> Nota vigente (18-12-2026): esta reconstrucción histórica incluyó Uptime Kuma. El servicio fue retirado después y ya no forma parte de la instalación actual ni de la lista de servicios que se respaldan.
+
 La recuperación combina Git para infraestructura y documentación, Restic para datos privados y estado persistente, credenciales independientes para secretos y Podman rootless para reconstruir los servicios.
 
 No se almacenan contraseñas, tokens ni valores de secretos en este documento.

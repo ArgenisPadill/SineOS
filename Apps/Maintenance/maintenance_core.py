@@ -605,7 +605,6 @@ def backup_log_content(event, event_commit):
         "Vault origen/restore: COINCIDE",
         "Vault origen sin cambios durante backup: VALIDADO",
         "PostgreSQL: VALIDADO FUNCIONALMENTE",
-        "Uptime Kuma: VALIDADO FUNCIONALMENTE",
         "Open WebUI: VALIDADO FUNCIONALMENTE",
         "Stirling PDF: VALIDADO FUNCIONALMENTE",
         "Estado: VALIDADO",

@@ -21,7 +21,6 @@ Este documento registra únicamente deuda vigente. **Los planes SDE/SLDE, el cat
 | TD-017 | Media | Vault | Templates Incidencia/Procedimiento/ADR |
 | TD-018 | Alta | Seguridad | Ejecutar validación final asistida por agente después de cerrar el hardening restante |
 | TD-019 | Media | Stirling PDF | Revisar permisos de `/configs` al actualizar desde 2.14.3; la versión actual restablece archivos sensibles a 755 al arrancar |
-| TD-024 | Media | Recuperación | Normalizar ownership de Uptime Kuma durante restore sobre host limpio |
 | TD-025 | Baja | Auditoría | Eliminar rutas rígidas `$HOME/Workspace/SineOS` de `sineos-audit.sh` y detectar/configurar dinámicamente la raíz del repositorio |
 
 ## Decisiones cerradas
@@ -76,7 +75,7 @@ La política general está definida en `Documentation/Recovery/Backup-Policy.md`
 
 TD-003, TD-004 y TD-016 están cerradas. El Knowledge Vault cuenta con validación por manifiesto, SHA-256, estructura de directorios, symlinks sin seguimiento, `.obsidian`, exclusiones y comparación real origen/restore.
 
-TD-016 quedó cerrado el 02-10-2026 después de una reconstrucción completa y validada sobre Debian 13 limpio. El procedimiento está documentado en `Documentation/Recovery/Disaster-Recovery.md`. TD-024 mantiene pendiente automatizar la corrección de ownership de Uptime Kuma observada durante el DR. Snapshot Btrfs no equivale a backup.
+TD-016 quedó cerrado el 02-10-2026 después de una reconstrucción completa y validada sobre Debian 13 limpio. El procedimiento está documentado en `Documentation/Recovery/Disaster-Recovery.md`. Uptime Kuma fue retirado el 18-12-2026 por decisión del usuario; TD-024 deja de aplicar. Snapshot Btrfs no equivale a backup.
 
 ### Open WebUI
 El secret persistente ya quedó validado y TD-005 está cerrado. Permanecen como deuda fijar la imagen y retirar `restart: unless-stopped` mediante recreación controlada preservando datos.

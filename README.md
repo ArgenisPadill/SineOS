@@ -105,7 +105,6 @@ Los stacks con definición operativa actual incluyen:
 postgres
 open-webui
 stirling-pdf
-uptime-kuma
 ```
 
 No se conservan stacks vacíos como scaffolding. Un servicio se incorpora a `Containers/stacks/` cuando existe una definición operativa que deba versionarse.
@@ -404,12 +403,11 @@ Componentes validados o funcionales:
 | PostgreSQL 18 | `sineos-postgres`: detenido (`Exited (0)`) | `127.0.0.1:5432` |
 | Open WebUI | `sineos-open-webui`: detenido (`Exited (0)`) | `127.0.0.1:3000` |
 | Stirling PDF | `sineos-stirling-pdf`: detenido (`Exited (0)`) | `127.0.0.1:8080` |
-| Uptime Kuma | Sin contenedor en Podman; definición Compose conservada | `127.0.0.1:3001` (configurado, no activo) |
 | Ollama 0.34.0 | Servicio del host; no comprobado en esta captura de Podman | `*:11434`, protegido por nftables |
 | DNSCrypt | Servicio del host; no comprobado en esta captura de Podman | `127.0.2.1:53` |
 | Tor | Servicio del host, en revisión; no comprobado en esta captura de Podman | `127.0.0.1:9050` |
 
-La captura de `podman ps -a` también mostró un contenedor Windows `sineos-office-windows` detenido (`Exited (0)`) y un contenedor auxiliar de pruebas de Stirling detenido. Uptime Kuma no estaba presente; su archivo `Containers/stacks/uptime-kuma/compose.yaml` permanece versionado como configuración disponible, no como servicio desplegado. Las URL y los detalles de los monitores Push son históricos y no demuestran que Uptime Kuma siga operativo.
+La captura de `podman ps -a` también mostró un contenedor Windows `sineos-office-windows` detenido y un contenedor auxiliar de pruebas de Stirling detenido. Uptime Kuma fue retirado después de esta captura; sus datos y configuración ya no forman parte de la instalación vigente.
 
 El procedimiento completo de recuperación ante desastre validado está documentado en `Documentation/Recovery/Disaster-Recovery.md`.
 
@@ -433,7 +431,7 @@ Los proyectos planeados no sustituyen [deuda técnica](Documentation/Operations/
 - revisar `flush ruleset` de nftables frente a Podman/netavark;
 - completar auditoría de AppArmor;
 - revisar manualmente candidatos de `apt autoremove`;
-- formalizar la política de snapshots y resolver la portabilidad del restore de Uptime Kuma (TD-024);
+- formalizar la política de snapshots Btrfs;
 - formalizar actualización de Miyo y continuar benchmarks semánticos;
 - crear templates de Incidencia, Procedimiento y ADR.
 

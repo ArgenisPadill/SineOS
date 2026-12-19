@@ -243,16 +243,14 @@ Estos huecos no se consideran documentación terminada hasta que exista implemen
 - inventario global de dependencias;
 - procedimiento global de actualización de SineOS;
 - cierre del hardening pendiente: AppArmor, LUKS, puertos, nftables/Podman, Ollama y snapshots;
-- portabilidad completa de restore para Uptime Kuma (TD-024).
 
 ### Prioridad media
 
 - documento operativo del auditor;
-- documento operativo del sistema de monitoreo;
+- guía de comprobaciones locales de servicios;
 - runbook específico de nftables/firewall;
 - troubleshooting general por capas;
 - instalación/actualización/recuperación completa de Stirling PDF;
-- instalación/actualización/recuperación completa de Uptime Kuma;
 - instalación inicial completa y restore de Open WebUI.
 
 ## Regla

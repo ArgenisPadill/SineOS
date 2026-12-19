@@ -165,7 +165,7 @@ El backup permanece deshabilitado hasta que se configure y valide explícitament
 
 La interfaz integra el motor de respaldo externo certificado. El flujo crea el snapshot Restic, ejecuta `restic check`, restaura temporalmente el respaldo, valida su contenido y registra la evidencia mediante el protocolo Git de dos commits.
 
-El flujo valida `SINEOS_BACKUP_ROOT`, UUID y serial del disco, identidad del repositorio Restic, estado Git, PostgreSQL, Knowledge Vault y los volúmenes seleccionados. PostgreSQL, Uptime Kuma, Open WebUI y Stirling PDF se validan funcionalmente desde la restauración temporal. La evidencia se registra en `Backup-Status.md` y `Backup-Log/Respaldo-<commit>.md`.
+El flujo valida `SINEOS_BACKUP_ROOT`, UUID y serial del disco, identidad del repositorio Restic, estado Git, PostgreSQL, Knowledge Vault y los volúmenes seleccionados. PostgreSQL, Open WebUI y Stirling PDF se validan funcionalmente desde la restauración temporal. La evidencia se registra en `Backup-Status.md` y `Backup-Log/Respaldo-<commit>.md`.
 
 ## Instalación
 

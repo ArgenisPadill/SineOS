@@ -1,4 +1,5 @@
 # Changelog
+- Retirado Uptime Kuma del host y de SineOS: eliminadas imagen, datos, timers y validación de restore; las comprobaciones de Open WebUI/PostgreSQL ahora son locales y manuales.
 - Recuperado el volumen externo InfoDGRC tras una desconexión USB durante TD-021: reparación mediante Windows Recovery en QEMU/KVM, montaje NTFS normal restaurado y repositorio Restic revalidado sin errores.
 - Cerrado TD-003: backup lógico PostgreSQL validado mediante SHA-256 y restauración real en una instancia PostgreSQL 18 temporal aislada; roles y estructura verificados, entorno temporal eliminado y producción intacta.
 - Inicializado y validado el repositorio Restic cifrado de TD-021 en `SineOsBackups`: formato v2, cero snapshots y `restic check` sin errores; el backup permanece deshabilitado hasta crear y restaurar el primer snapshot.

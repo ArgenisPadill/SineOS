@@ -11,8 +11,8 @@ La política completa se encuentra en `Documentation/Architecture/Script-Standar
 | Auditoría | `Audit/sineos-audit.sh` | Operativo recurrente | Activo | Diagnóstico de solo lectura de la plataforma SineOS |
 | Salud trimestral | `Audit/sineos-health-audit.sh` | Operativo recurrente | Validado | Auditoría profunda de sistema, seguridad, actualizaciones, Git y contenedores |
 | Escritorio XFCE | `Desktop/sineos-xfce-macos.sh` | Pilar / instalación | Activo | Instala, aplica, valida y restaura la configuración visual reproducible de XFCE |
-| Open WebUI | `Monitoring/check-open-webui.sh` | Operativo recurrente | Activo | Comprueba el endpoint local y envía heartbeat Push a Uptime Kuma |
-| PostgreSQL | `Monitoring/check-postgresql.sh` | Operativo recurrente | Activo | Comprueba PostgreSQL mediante `pg_isready` y envía heartbeat Push |
+| Open WebUI | `Monitoring/check-open-webui.sh` | Operativo bajo demanda | Activo | Comprueba el endpoint local y reporta su disponibilidad |
+| PostgreSQL | `Monitoring/check-postgresql.sh` | Operativo bajo demanda | Activo | Comprueba PostgreSQL mediante `pg_isready` |
 | NetworkPrivacy | `NetworkPrivacy/install-network-privacy.sh` | Pilar / instalación | Activo | Valida dependencias e integra SineOS Privacidad de red con XFCE |
 | Mantenimiento | `Maintenance/install-sineos-maintenance.sh` | Pilar / instalación | Validado | Integra la app nativa, lanzador XFCE y timer de recordatorio |
 | Mantenimiento | `Maintenance/run-health-audit-interactive.sh` | Operativo recurrente | Validado | Lanza la auditoría trimestral interactiva desde la app |
@@ -101,7 +101,7 @@ help
 
 ### Propósito
 
-Validar localmente Open WebUI y notificar a un monitor Push de Uptime Kuma solamente cuando el servicio responde.
+Validar localmente la disponibilidad de Open WebUI.
 
 ### Dependencias
 
@@ -124,7 +124,7 @@ Debe formalizarse el mecanismo exacto que programa su ejecución y el procedimie
 
 ### Propósito
 
-Comprobar la disponibilidad real de PostgreSQL mediante `podman exec sineos-postgres pg_isready` y enviar heartbeat a Uptime Kuma si la comprobación es satisfactoria.
+Comprobar la disponibilidad real de PostgreSQL mediante `podman exec sineos-postgres pg_isready`.
 
 ### Dependencias
 

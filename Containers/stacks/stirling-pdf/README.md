@@ -43,17 +43,15 @@ Además, el contenedor pertenece a la red interna:
 
 `sineos-monitoring`
 
-Esto permite que Uptime Kuma compruebe el servicio mediante DNS interno de Podman:
+La red interna conserva el acceso por DNS de Podman entre servicios compatibles:
 
 `http://sineos-stirling-pdf:8080`
 
 sin exponer el servicio a la red local.
 
-## Monitoreo
+## Comprobación local
 
-Uptime Kuma realiza una comprobación HTTP directa mediante la red `sineos-monitoring`.
-
-No se requieren tokens Push ni credenciales adicionales para este monitor.
+La interfaz responde localmente en `http://127.0.0.1:8080`.
 
 
 ## Permisos de datos sensibles

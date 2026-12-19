@@ -124,32 +124,9 @@ Una rotación correcta requiere actualizar primero la credencial dentro de Postg
 
 Mientras TD-003 siga abierto, una rotación de credenciales PostgreSQL debe considerarse operación sensible y no hacerse sin backup/restauración previamente validados.
 
-## Uptime Kuma — Push URLs
+## Uptime Kuma — retirado
 
-Ubicaciones actuales:
-
-```text
-~/.config/sineos/monitoring/open-webui.env
-~/.config/sineos/monitoring/postgresql.env
-```
-
-Permisos:
-
-```text
-600
-```
-
-Las Push URLs se tratan como secretos porque incorporan identificadores/token de monitor.
-
-### Procedimiento
-
-1. Crear o regenerar la URL Push en Uptime Kuma.
-2. Actualizar el archivo local correspondiente sin mostrar el valor.
-3. Mantener permisos 600.
-4. Ejecutar el check de monitoreo.
-5. Confirmar recepción del heartbeat.
-6. Retirar el valor anterior si sigue activo.
-7. Ejecutar el auditor de secretos.
+Uptime Kuma fue retirado el 18-12-2026. Se eliminaron las URLs Push locales de Open WebUI y PostgreSQL; sus comprobaciones son locales y no requieren tokens de monitor.
 
 ## Stirling PDF — JWT keys generadas por la aplicación
 

@@ -75,7 +75,6 @@ Se adopta la [política de evolución tecnológica](../Architecture/Technology-E
 - [ ] TD-011: identificar consumidores de Tor antes de decidir su permanencia.
 - [ ] Revisar credenciales pendientes y rotaciones sin revelar secretos.
 - [ ] Formalizar y probar snapshots/rollback Btrfs, diferentes de Restic.
-- [ ] TD-024: automatizar y probar ownership de Uptime Kuma al restaurar sobre host limpio.
 - [ ] Resolver o aceptar explícitamente el riesgo de TD-006/007 (imagen/restart Open WebUI) y TD-019 (permisos Stirling PDF).
 - [ ] TD-018: pasar la auditoría defensiva asistida por agente **después** del hardening tradicional, con allowlist, evidencia y revalidación.
 - [ ] Registrar evidencia de host real, rollback y cualquier riesgo aceptado; revalidar servicios afectados.
@@ -126,7 +125,7 @@ Las 15 TD vigentes se mantienen **exclusivamente** en [Technical-Debt](Technical
 - [ ] TD-012: actualizar Miyo CLI/AppImage con rollback.
 - [ ] TD-013: benchmark semántico multinota de Miyo.
 - [ ] TD-017: templates técnicos Incidencia / Procedimiento / ADR del Vault.
-- [ ] Completar runbooks específicos del auditor, firewall, Stirling PDF, Uptime Kuma y Open WebUI.
+- [ ] Completar runbooks específicos del auditor, firewall, Stirling PDF y Open WebUI.
 
 **Regla:** si un pendiente resulta ser necesario para seguridad, disponibilidad o un gate SDE, se adelanta a A/B y no espera esta fase.
 

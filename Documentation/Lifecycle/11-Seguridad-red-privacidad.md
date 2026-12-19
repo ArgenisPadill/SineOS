@@ -127,7 +127,6 @@ mokutil --sb-state
 - revisión nftables + Podman/netavark;
 - validación de Ollama desde otro dispositivo y cierre de su exposición;
 - política formal de snapshots;
-- portabilidad del restore de Uptime Kuma (TD-024);
 - validación final de seguridad asistida por agente.
 
 Ya están cerrados y no deben seguir apareciendo como pendientes:

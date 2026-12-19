@@ -80,7 +80,7 @@ failed="$(systemctl --failed --no-legend 2>/dev/null || true)"
 journal_all="$(journalctl -p err..alert -b --no-pager 2>/dev/null | grep -v '^-- No entries --$' || true)"
 host_errors="$(
   printf '%s\n' "$journal_all" |
-  grep -Ev 'sineos-(open-webui|stirling-pdf|uptime-kuma|postgres)\[' |
+  grep -Ev 'sineos-(open-webui|stirling-pdf|postgres)\[' |
   grep -Ev 'sudo\[[0-9]+\].*password is required' ||
   true
 )"
@@ -122,7 +122,7 @@ fi
 
 container_err_n="$(
   printf '%s\n' "$journal_all" |
-  grep -Ec 'sineos-(open-webui|stirling-pdf|uptime-kuma|postgres)\[' ||
+  grep -Ec 'sineos-(open-webui|stirling-pdf|postgres)\[' ||
   true
 )"
 if [[ "$container_err_n" -gt 0 ]]; then

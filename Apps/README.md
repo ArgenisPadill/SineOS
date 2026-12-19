@@ -45,4 +45,4 @@ Todo futuro programa creado específicamente para SineOS debe registrarse en est
 
 ## Software externo
 
-Ollama, Open WebUI, Miyo, PostgreSQL, Stirling PDF, Uptime Kuma, Podman y Obsidian forman parte de SineOS, pero no son programas desarrollados por SineOS. Su configuración e integración sí forman parte del proyecto.
+Ollama, Open WebUI, Miyo, PostgreSQL, Stirling PDF, Podman y Obsidian forman parte de SineOS, pero no son programas desarrollados por SineOS. Su configuración e integración sí forman parte del proyecto.

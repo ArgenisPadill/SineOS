@@ -995,7 +995,6 @@ Puertos conocidos y documentados actualmente:
 ```text
 5432/tcp  → PostgreSQL, loopback
 3000/tcp  → Open WebUI, loopback
-3001/tcp  → Uptime Kuma, loopback
 8080/tcp  → Stirling PDF, loopback
 8742/tcp  → servicio local de Miyo, loopback
 53/udp    → DNSCrypt en 127.0.2.1
@@ -1119,8 +1118,7 @@ El siguiente bloque de seguridad debe concentrarse primero en:
 7. Auditar hardening SSH
 8. Rotar credenciales
 9. Formalizar política de snapshots
-10. Resolver TD-024 de portabilidad del restore de Uptime Kuma
-11. Ejecutar validación final de seguridad asistida por agente
+10. Ejecutar validación final de seguridad asistida por agente
 ```
 
 No deben realizarse todos estos cambios simultáneamente.
@@ -1152,7 +1150,6 @@ rotación de credenciales
 verificación de AppArmor
 verificación de LUKS
 política de snapshots
-portabilidad del restore de Uptime Kuma (TD-024)
 validación final de seguridad asistida por agente
 ```
 
