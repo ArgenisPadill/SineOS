@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 2753)
-Total output lines: 410
-
 # SineOS — Estado de respaldo externo
 
 Este archivo es actualizado únicamente por el flujo de respaldo validado.
@@ -139,7 +136,112 @@ Estado final del contenedor: detenido
 El tamaño reducido del dump es coherente con una base `sineos` sin objetos de usuario. TD-003 permanece abierto hasta ejecutar una restauración real en un PostgreSQL temporal.
 
 
-## PostgreSQL — restauración …753 tokens truncated…Restic — validado funcionalmente
+## PostgreSQL — restauración real validada
+
+Validado el 24-09-2026:
+
+```text
+Dump lógico: OK
+globals.sql: OK
+SHA-256: OK
+Imagen de restore: docker.io/library/postgres:18
+Contenedor temporal: aislado, sin red ni puertos
+Inicialización completa: OK
+Servidor definitivo estable: OK
+Roles no-sistema restaurados: 1
+database.dump restaurado: OK
+Tablas de usuario: 0
+Secuencias de usuario: 0
+Vistas de usuario: 0
+Entorno temporal eliminado: OK
+PostgreSQL productivo final: Running=false / Status=exited
+Residuos temporales: ninguno
+```
+
+TD-003 queda cerrado. El dump validado queda disponible como origen para el primer snapshot certificado de TD-021.
+
+
+## Incidente NTFS durante TD-021
+
+El 24-09-2026 el disco externo sufrió una desconexión USB mientras NTFS tenía escrituras pendientes.
+
+Evidencia observada:
+
+```text
+USB disconnect
+Buffer I/O error / lost sync page write
+ntfs_set_state failed
+ntfs3_write_inode failed
+volumen marcado dirty
+$MFTMirr no coincide con $MFT
+```
+
+Diagnóstico físico posterior del NVMe:
+
+```text
+SMART overall-health: PASSED
+Critical Warning: 0x00
+Media and Data Integrity Errors: 0
+Error Information Log Entries: 0
+Temperature: 35 C
+Percentage Used: 4%
+```
+
+El repositorio Restic queda temporalmente fuera de uso hasta reparar y volver a montar el filesystem NTFS de forma normal. Después de la reparación se debe ejecutar nuevamente `restic check` antes de continuar con el primer snapshot certificado.
+
+
+## Intento de imagen previa a reparación
+
+El 24-09-2026 se intentó crear una imagen previa a reparación con `ntfsclone --save-image --force --full-logfile`.
+
+Resultado:
+
+```text
+$MFTMirr does not match $MFT (record 3)
+Opening NTFS failed: Input/output error
+ntfsclone exit_code=1
+```
+
+No se ejecutó ninguna reparación sobre el NTFS. El fallo confirma que la inconsistencia de metadatos impide a `ntfsclone` abrir el volumen en modo normal. TD-021 permanece pausado.
+
+
+## Intento de imagen de metadatos NTFS
+
+El 24-09-2026 también se intentó extraer una imagen de metadatos con `ntfsclone --metadata --save-image --ignore-fs-check --force --full-logfile`.
+
+Resultado:
+
+```text
+$MFTMirr does not match $MFT (record 3)
+Opening NTFS failed: Input/output error
+ntfsclone exit_code=1
+```
+
+No se realizaron escrituras ni reparaciones sobre el volumen. La inconsistencia impide a `ntfsclone` abrir el NTFS incluso en modo de metadatos.
+
+
+## Incidente NTFS — resuelto
+
+El 24-09-2026 el volumen externo `InfoDGRC` fue reparado mediante Windows Recovery ejecutado temporalmente en QEMU/KVM, sin instalar Windows y exponiendo únicamente el SSD externo.
+
+Validaciones posteriores:
+
+```text
+chkdsk C: /f: sin problemas encontrados
+fsutil dirty query C:: volumen sin errores
+Debian: montaje normal mediante udisksctl
+Filesystem: ntfs3
+Modo: rw
+UUID: A2B411E1B411B92D
+Repositorio Restic: a1f88f2a
+Snapshots: 0
+restic check: no errors were found
+```
+
+El incidente queda cerrado. TD-021 puede continuar con la creación del primer snapshot certificado y su restauración real.
+
+
+## PostgreSQL desde snapshot Restic — validado funcionalmente
 
 Validado el 24-09-2026 usando el snapshot:
 
