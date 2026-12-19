@@ -42,3 +42,24 @@ En la misma consulta de solo lectura, PostgreSQL, Open WebUI y el contenedor pri
 - El ahorro de recursos de la limpieza de Windows no se midió.
 - El Bluetooth no está configurado.
 - Este registro no cierra issues, no altera el roadmap ni certifica/descongela el piloto Office.
+
+
+## Actualización verificada — 2026-12-19
+
+Esta actualización registra cambios posteriores al corte del 18-12 sin modificar la decisión de que el piloto sigue siendo local, opcional y no certificado.
+
+### Windows en Podman para el trabajo académico
+
+- La configuración activa del invitado Windows quedó en **8 GiB de RAM, 4 CPU, límite Podman de 4 CPU, GPU Helios activada, 2 GiB de VRAM y 1920×1080**. El archivo Compose local sigue fuera del repositorio y no se versionan secretos.
+- Tras actualizar el host a Debian 13 kernel **7.3.4** desde Trixie Backports, el registro de Podman confirmó **hardware rendering enabled** para Intel Iris Xe (TigerLake-LP GT2), driver i915, renderer Mesa 26.1.6 y nodo /dev/dri/renderD128; Windows inició correctamente.
+- **Pendiente de prueba real:** Solid Edge y Teams simultáneos, uso de cámara/micrófono durante una llamada y rendimiento con modelos de clase. Esta verificación no certifica compatibilidad CAD ni desempeño sostenido.
+
+### Kernel y entradas de arranque del host
+
+- Se instaló el kernel 7.3.4 de Trixie Backports conservando **6.12.122** como respaldo; se retiraron los paquetes de 6.12.107, 6.12.118 y 6.12.121, con 562 MB liberados. El host arrancó en 7.3.4.
+- Se quitaron del firmware las entradas obsoletas Fedora y las dos entradas UEFI duplicadas de Windows; se conservó Debian como única entrada. Después del reinicio, el usuario confirmó que el aviso EFI dejó de aparecer.
+- Estas son observaciones del equipo personal y no forman una instalación reproducible de SineOS. Windows se ejecuta dentro de Podman; no se usa una instalación Windows de arranque dual.
+
+### Respaldo externo
+
+El respaldo validado de la noche del 18-12-2026 ya está registrado como última copia vigente en [Backup-Status.md](../Recovery/Backup-Status.md): etiqueta SineOsBackups-181226-2303, snapshot a0feef40, evento 1a6c7143f747641eefe2498732feae520d6a67eb y sincronización GitHub validada. Este registro confirma el estado del backup en esa fecha; no afirma que incluya cambios hechos el 19-12.
