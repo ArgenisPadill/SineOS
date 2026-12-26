@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+    Documents|Downloads|Pictures|Music|Videos|Workspace) folder=$1 ;;
+    *) printf '%s\n' 'Carpeta SineOS no permitida.' >&2; exit 2 ;;
+esac
+
+target="$HOME/$folder"
+if [ ! -d "$target" ]; then
+    printf 'La carpeta %s no existe.\n' "$folder" >&2
+    exit 1
+fi
+
+if command -v xdg-open >/dev/null 2>&1; then
+    exec xdg-open "$target"
+fi
+if command -v thunar >/dev/null 2>&1; then
+    exec thunar "$target"
+fi
+
+printf '%s\n' 'No se encontró una aplicación para abrir carpetas.' >&2
+exit 127

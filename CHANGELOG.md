@@ -19,6 +19,12 @@ Todos los cambios relevantes de SineOS se documentan en este archivo.
 
 ## [Unreleased]
 
+### Escritorio XFCE — 2026-12-25
+
+- Retirado el aro azul de las ventanas por decisión del usuario. Picom vuelve a usar sombras neutras; el perfil persistente refleja el ajuste.
+- Registrados los scripts y ajustes de SDE Alpha 0.1 y el estado del acceso local a la carpeta compartida con Windows. La aceptación visual pendiente se mantiene en el informe de avance.
+
+
 ### Ajuste local del kernel, Podman y Windows — 2026-12-19
 
 - Documentada la actualización del invitado Windows para el trabajo académico: 8 GiB, 4 CPU, renderizado Helios por Intel Iris Xe y arranque verificado; Solid Edge y Teams simultáneos quedan pendientes de prueba y el piloto sigue sin certificación.

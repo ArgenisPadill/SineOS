@@ -1,0 +1,125 @@
+/* SineOS glass treatment for GTK menus, including XFCE Applications. */
+menu,
+.context-menu {
+    color: #e6edf3;
+    background-color: rgba(16, 24, 34, 0.44);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.21),
+        rgba(255, 255, 255, 0.055) 24%,
+        rgba(16, 24, 34, 0.07)
+    );
+    border: 1px solid rgba(136, 205, 255, 0.68);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.23),
+        0 0 18px rgba(59, 130, 246, 0.45),
+        0 0 31px rgba(34, 199, 232, 0.29),
+        0 10px 30px rgba(0, 0, 0, 0.38);
+    padding: 5px;
+}
+
+menu menuitem,
+.context-menu menuitem {
+    color: #e6edf3;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 3px 8px;
+    transition: background-color 150ms ease-out,
+        border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+menu menuitem:hover,
+.context-menu menuitem:hover,
+menu menuitem:focus,
+.context-menu menuitem:focus {
+    color: #f5fbff;
+    background-color: rgba(107, 193, 255, 0.20);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.22),
+        rgba(72, 158, 255, 0.15)
+    );
+    border-color: rgba(146, 213, 255, 0.40);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.21),
+        0 0 13px rgba(59, 130, 246, 0.37),
+        0 0 20px rgba(34, 199, 232, 0.23);
+}
+
+menu menuitem:disabled,
+.context-menu menuitem:disabled {
+    color: rgba(230, 237, 243, 0.62);
+}
+
+/* Keep the clock button lit while its independent calendar window is open. */
+.xfce4-panel #clock-button:checked {
+    color: #f5fbff;
+    background-color: rgba(78, 163, 255, 0.22);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.20),
+        rgba(59, 130, 246, 0.12)
+    );
+    border: 1px solid rgba(136, 205, 255, 0.56);
+    border-radius: 9px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        0 0 15px rgba(59, 130, 246, 0.42),
+        0 0 24px rgba(34, 199, 232, 0.26);
+}
+
+/* The clock calendar gets glass inside Picom's single rounded window edge. */
+window.background calendar {
+    color: #e6edf3;
+    background-color: rgba(16, 24, 34, 0.72);
+    border: 1px solid rgba(118, 190, 255, 0.28);
+    border-radius: 11px;
+}
+
+window.background calendar header {
+    color: #f5fbff;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+}
+
+window.background calendar button {
+    color: #e6edf3;
+    background-color: transparent;
+    border-radius: 7px;
+}
+
+window.background calendar button:hover {
+    color: #ffffff;
+    background-color: rgba(59, 130, 246, 0.32);
+    box-shadow: 0 0 10px rgba(34, 199, 232, 0.24);
+}
+
+/* WnckPager draws each workspace with its own GTK selected/prelight state. */
+.xfce4-panel wnck-pager {
+    color: rgba(240, 247, 255, 0.96);
+    background-color: rgba(61, 79, 101, 0.78);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.025)
+    );
+    border: 1px solid rgba(177, 207, 232, 0.60);
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.xfce4-panel wnck-pager:selected {
+    color: #f5fbff;
+    background-color: rgba(34, 199, 232, 0.48);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.22),
+        rgba(34, 199, 232, 0.18)
+    );
+    box-shadow: inset 0 0 0 1px rgba(157, 237, 255, 0.92),
+        0 0 12px rgba(34, 199, 232, 0.54);
+}
+
+.xfce4-panel wnck-pager:hover {
+    background-color: rgba(59, 130, 246, 0.36);
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROFI_CONFIG=${SINEOS_ROFI_CONFIG:-"$SCRIPT_DIR/sineos-rofi.rasi"}
+
+if command -v rofi >/dev/null 2>&1; then
+    exec rofi -show drun -config "$ROFI_CONFIG"
+fi
+
+if command -v xfce4-appfinder >/dev/null 2>&1; then
+    exec xfce4-appfinder --collapsed
+fi
+
+printf '%s\n' 'SineOS launcher: instala rofi o xfce4-appfinder para continuar.' >&2
+exit 127

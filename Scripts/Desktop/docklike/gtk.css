@@ -1,0 +1,183 @@
+/* SineOS glass dock: one capsule for panel 2, including XFCE launchers and Docklike tasks. */
+.panel-1 .background {
+    background-color: rgba(17, 25, 37, 0.46);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.13),
+        rgba(255, 255, 255, 0.035)
+    );
+    border: 0;
+    border-bottom: 1px solid rgba(130, 220, 255, 0.38);
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 0 10px rgba(59, 130, 246, 0.20),
+        0 0 19px rgba(34, 199, 232, 0.12),
+        0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Keep the top bar readable while giving its controls a light glass response. */
+.panel-1 #applicationmenu-button,
+.panel-1 #xfce-panel-button,
+.panel-1 #xfce-panel-toggle-button,
+.panel-1 .tasklist .toggle,
+.panel-1 #clock-button,
+.panel-1 #actions-button,
+.panel-1 #pulseaudio-button,
+.panel-1 #xfce4-power-manager-plugin,
+.panel-1 #sn-button,
+.panel-1 #genmon-4,
+.panel-1 #genmon-23,
+.panel-1 #genmon-24,
+.panel-1 #genmon-25 {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    transition: background-color 160ms ease-out,
+        border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.panel-1 #applicationmenu-button:hover,
+.panel-1 #xfce-panel-button:hover,
+.panel-1 #xfce-panel-toggle-button:hover,
+.panel-1 .tasklist .toggle:hover,
+.panel-1 #clock-button:hover,
+.panel-1 #actions-button:hover,
+.panel-1 #pulseaudio-button:hover,
+.panel-1 #xfce4-power-manager-plugin:hover,
+.panel-1 #sn-button:hover,
+.panel-1 #genmon-4:hover,
+.panel-1 #genmon-23:hover,
+.panel-1 #genmon-24:hover,
+.panel-1 #genmon-25:hover {
+    background-color: rgba(240, 247, 255, 0.12);
+    border-color: rgba(240, 247, 255, 0.20);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        0 0 14px rgba(59, 130, 246, 0.34),
+        0 0 23px rgba(34, 199, 232, 0.20);
+}
+
+.panel-2 .background {
+    background-color: rgba(17, 25, 37, 0.32);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.14),
+        rgba(255, 255, 255, 0.035)
+    );
+    border: 1px solid rgba(235, 245, 255, 0.36);
+    border-radius: 42px;
+    box-shadow: 0 9px 27px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    padding: 0 9px;
+}
+
+/* Docklike is part of the shared capsule rather than a second capsule. */
+#docklike-plugin {
+    background-color: transparent;
+    background-image: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* Keep launcher artwork intact; animate only its surrounding button and image. */
+.panel-2 #launcher-button,
+.panel-2 #showdesktop-button,
+.panel-2 #directorymenu-button,
+#docklike-plugin button,
+#docklike-plugin .group {
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    box-shadow: none;
+    margin: 0 2px;
+    min-width: 54px;
+    min-height: 54px;
+    padding: 0;
+    transition: min-width 220ms cubic-bezier(0.20, 0.80, 0.20, 1),
+        min-height 220ms cubic-bezier(0.20, 0.80, 0.20, 1),
+        background-color 220ms ease-out, border-color 220ms ease-out,
+        box-shadow 220ms ease-out;
+}
+
+.panel-2 #launcher-button image,
+.panel-2 #showdesktop-button image,
+.panel-2 #directorymenu-button image,
+#docklike-plugin .group image {
+    -gtk-icon-transform: scale(1);
+    transition: -gtk-icon-transform 220ms cubic-bezier(0.20, 0.80, 0.20, 1),
+        opacity 220ms ease-out;
+}
+
+.panel-2 #launcher-button:hover,
+.panel-2 #showdesktop-button:hover,
+.panel-2 #directorymenu-button:hover,
+#docklike-plugin button:hover,
+#docklike-plugin .group:hover,
+#docklike-plugin .hover_group {
+    background-color: rgba(242, 248, 255, 0.24);
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.27),
+        rgba(255, 255, 255, 0.09)
+    );
+    border-color: rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 0 14px rgba(59, 130, 246, 0.42),
+        0 0 25px rgba(34, 199, 232, 0.28),
+        0 6px 20px rgba(63, 190, 230, 0.30);
+    min-width: 76px;
+    min-height: 76px;
+    animation-name: sineos-glass-hover;
+    animation-duration: 230ms;
+    animation-timing-function: cubic-bezier(0.20, 0.80, 0.20, 1);
+    animation-iteration-count: 1;
+}
+
+.panel-2 #launcher-button:hover image,
+.panel-2 #showdesktop-button:hover image,
+.panel-2 #directorymenu-button:hover image,
+#docklike-plugin button:hover image,
+#docklike-plugin .group:hover image,
+#docklike-plugin .hover_group image {
+    -gtk-icon-transform: scale(1.30) translateY(-4px);
+    opacity: 1;
+    animation-name: sineos-icon-hover;
+    animation-duration: 230ms;
+    animation-timing-function: cubic-bezier(0.20, 0.80, 0.20, 1);
+    animation-iteration-count: 1;
+}
+
+/* Window state stays legible without changing the app icons. */
+#docklike-plugin .open_group {
+    box-shadow: inset 0 -2px 0 0 rgba(34, 199, 232, 0.66);
+}
+
+#docklike-plugin .active_group {
+    background-color: rgba(34, 199, 232, 0.12);
+    border-color: rgba(107, 225, 245, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 0 14px rgba(59, 130, 246, 0.38),
+        0 0 23px rgba(34, 199, 232, 0.26);
+}
+
+@keyframes sineos-icon-hover {
+    from { -gtk-icon-transform: scale(1) translateY(0px); }
+    68% { -gtk-icon-transform: scale(1.36) translateY(-6px); }
+    to { -gtk-icon-transform: scale(1.30) translateY(-4px); }
+}
+
+@keyframes sineos-glass-hover {
+    from {
+        background-color: rgba(242, 248, 255, 0.00);
+        border-color: rgba(255, 255, 255, 0.00);
+    }
+    70% {
+        background-color: rgba(242, 248, 255, 0.34);
+        border-color: rgba(255, 255, 255, 0.76);
+    }
+    to {
+        background-color: rgba(242, 248, 255, 0.24);
+        border-color: rgba(255, 255, 255, 0.62);
+    }
+}

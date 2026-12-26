@@ -1,0 +1,97 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sorting-method: "fzf";
+    disable-history: false;
+    display-drun: "Aplicaciones";
+    font: "Noto Sans 11";
+}
+
+* {
+    bg:          #090e14;
+    bg-raised:   #101822;
+    fg:          #e6edf3;
+    muted:       #91a0b1;
+    blue:        #3b82f6;
+    cyan:        #22c7e8;
+    border:      #263445;
+    urgent:      #ef6a75;
+
+    background-color: @bg;
+    text-color: @fg;
+}
+
+window {
+    width: 620px;
+    border: 2px;
+    border-color: @blue;
+    border-radius: 14px;
+    padding: 18px;
+    location: center;
+    anchor: center;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, message, listview];
+    spacing: 14px;
+}
+
+inputbar {
+    background-color: @bg-raised;
+    border: 1px;
+    border-color: @border;
+    border-radius: 9px;
+    padding: 12px 14px;
+    children: [prompt, entry];
+    spacing: 10px;
+}
+
+prompt {
+    text-color: @cyan;
+}
+
+entry {
+    placeholder: "Buscar aplicaciones…";
+    placeholder-color: @muted;
+    text-color: @fg;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: false;
+    scrollbar: false;
+    background-color: transparent;
+    spacing: 4px;
+}
+
+element {
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 9px 12px;
+    spacing: 10px;
+}
+
+element selected {
+    background-color: #1b3554;
+    text-color: @fg;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+message {
+    background-color: transparent;
+    text-color: @muted;
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SineOS — Lock Screen
+Name[es]=SineOS — Bloquear pantalla
+Comment=Lock the current session
+Comment[es]=Bloquear la sesión actual
+Exec=xflock4
+Icon=system-lock-screen
+Terminal=false
+Categories=System;

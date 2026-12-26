@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SineOS Settings
+Name[es]=Configuración de SineOS
+Comment=Open XFCE settings
+Comment[es]=Abrir la configuración de XFCE
+Exec=xfce4-settings-manager
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+StartupNotify=true

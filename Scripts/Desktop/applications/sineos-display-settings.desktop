@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SineOS — Display Settings
+Name[es]=SineOS — Pantallas
+Comment=Configure connected displays
+Comment[es]=Configurar las pantallas conectadas
+Exec=xfce4-display-settings
+Icon=video-display
+Terminal=false
+Categories=Settings;
+StartupNotify=true

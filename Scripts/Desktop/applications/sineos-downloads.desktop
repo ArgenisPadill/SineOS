@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SineOS — Downloads
+Name[es]=SineOS — Descargas
+Exec=/bin/sh /usr/lib/sineos-desktop/sineos-open-folder Downloads
+Icon=folder-download
+Terminal=false
+Categories=Utility;X-SineOS-Folders;

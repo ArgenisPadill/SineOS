@@ -1,7 +1,7 @@
 # SineOS — Roadmap maestro de pendientes
 
 **Fecha de decisión:** 08-10-2026; **actualización explícita de prioridades:** 09-10-2026
-**Estado:** vigente para priorización; modificaciones exclusivamente documentales.
+**Estado:** vigente para priorización y seguimiento; las excepciones de alcance se registran explícitamente.
 **Seguimiento maestro:** [GitHub issue #4](https://github.com/ArgenisPadill/SineOS/issues/4)
 
 ## Regla transversal de ejecución (22-10-2026)
@@ -81,6 +81,16 @@ Se adopta la [política de evolución tecnológica](../Architecture/Technology-E
 
 **Gate de salida:** no basta con marcar casillas ni actualizar Markdown; se requieren pruebas del host, recuperación disponible y ausencia de riesgos críticos no aceptados. El cierre del gate habilita trabajar físicamente en SDE, pero no lo certifica.
 
+### Excepción temporal autorizada — inicio reversible de SDE (19-12-2026)
+
+El usuario autorizó iniciar únicamente la fase reversible Alpha 0.1 mientras el gate A de Seguridad #2 permanece pendiente. El alcance autorizado se limita al inventario, respaldo pre-SDE, verificación de hashes, simulación de restauración y prueba aislada sobre un destino temporal. No autoriza aplicar cambios visuales en la sesión, LightDM, paneles, pantallas, red, energía ni hardware. La excepción no cierra Seguridad #2 ni certifica SDE; antes de aplicar cambios al escritorio se exigirá un respaldo válido y rollback probado, y se revisará cualquier riesgo crítico nuevo.
+
+**Autorización adicional (19-12-2026):** el usuario aprobó un smoke test reversible de recuperación con archivos descartables bajo `~/.local/state`; no autorizó modificar XFCE/LightDM ni aplicar cambios visuales. El ensayo pasó y limpió su área temporal. Esta aprobación no amplía la excepción a la implementación visual.
+
+**Extensión de excepción (19-12-2026):** el usuario autorizó continuar sin cerrar Seguridad #2 con un único primer incremento visual, reversible y con rollback probado: wallpaper SDE en la pantalla eDP-1. No amplía autorización a temas, paneles, Picom, login, pantallas, red, energía ni hardware. El riesgo aceptado se limita a ese cambio de preferencia XFCE de usuario.
+
+**Ampliación solicitada por el usuario (19-12-2026):** continuar con la apariencia de usuario XFCE para terminar el escritorio sin cerrar Seguridad #2, cada cambio con checkpoint y rollback comprobado. Se mantienen fuera de alcance LightDM/login, cambios root del sistema, red, energía y hardware. La aceptación y riesgos restantes se registrarán por incremento.
+
 ## B · PRIORIDAD 2 — SDE 1.0 (PLANEACIÓN TERMINADA; IMPLEMENTACIÓN PENDIENTE)
 
 **Issue:** [#1 — SDE](https://github.com/ArgenisPadill/SineOS/issues/1).
@@ -88,8 +98,9 @@ Se adopta la [política de evolución tecnológica](../Architecture/Technology-E
 **Método de ejecución aprobado (22-10-2026):** entregas incrementales con apoyo de Codex, cada una funcional, reversible y validada; Alpha 0.1 prioriza recuperación y rollback antes de funciones visuales. La aceptación de Alphas no equivale a certificar SDE 1.0 (C0–C12). [Regla completa](../Architecture/SDE-Implementation-Roadmap.md#regla-aprobada--entregas-incrementales-con-codex-22-10-2026). **No adelanta el gate de Seguridad ni modifica la precedencia A → B → C → D → E → F.**
 
 - [x] Congelar diseño funcional SDE 1.0, decisiones UX, requisitos de recovery, especificaciones Alpha 0.1 y criterios C0–C12.
-- [ ] Autorizar inicio de Alpha 0.1 **sólo después** del gate A.
-- [ ] Inventario real pre-SDE, backup local seguro, verificación SHA-256, dry-run y rollback probado.
+- [x] Inicio limitado de Alpha 0.1 autorizado por excepción documentada (19-12-2026); Seguridad #2 sigue pendiente.
+- [x] Inventario de archivos y checkpoint local pre-SDE; SHA-256, dry-run y copia restaurada aislada aprobados. Evidencia: [avance Alpha 0.1](SDE-Alpha-0.1-Recovery-Progress.md).
+- [ ] Completar apariencia XFCE SDE, integrar ledger y rollback global. Wallpaper, acento del panel, Rofi, Picom y notificaciones ya se aplicaron por componentes con rollback/estados verificados; validación externa queda diferida por decisión del usuario. LightDM/login y el gate de Seguridad #2 siguen pendientes.
 - [ ] Implementación controlada: sesión/login, escritorio visual, displays, red/dispositivos, privacidad, impresión, salud, configuración y launcher, siguiendo fases específicas de SDE.
 - [ ] Certificación final en hardware de referencia C0–C12, rendimiento, rollback, desinstalación y release reproducible.
 - [ ] Registrar riesgos y elementos diferidos a SDE 1.1 sin declararlos entregados.

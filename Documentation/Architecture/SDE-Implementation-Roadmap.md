@@ -67,6 +67,8 @@ Implementar primero:
 - notificaciones;
 - materiales y movimiento.
 
+Alpha 0.1 aplicó wallpaper, acento GTK/panel, launcher Rofi, Picom con fallback a XFWM y tema/posición de notificaciones. Cursor y tema base preexistentes se conservaron. La configuración leída confirma Docklike en el panel y snapping a bordes de XFWM, pero no certifica sus estados visuales. OSD, Reduced Motion, Snap Preview, consistencia CSD/SSD, reglas fullscreen/maximizado y Safe Areas siguen pendientes de implementación/validación. Login y validación de monitores externos también siguen pendientes.
+
 ## Fase 4 — Pantallas
 
 - `Super+P`;
@@ -78,6 +80,8 @@ Implementar primero:
 - DPI y resoluciones;
 - proyectores;
 - Safe Areas.
+
+Alpha 0.1 usa XFCE Display Settings como backend para la primera prueba transaccional: su confirmación temporizada revierte cambios si no se mantienen. SDE todavía debe envolver esta capacidad con sus estados Mantener/Revertir y validar salidas en hardware físico.
 
 ## Fase 5 — Red y conectividad
 
@@ -175,6 +179,8 @@ SDE 1.0:
 - carpetas frecuentes.
 
 No incluir indexador pesado de archivos en 1.0.
+
+Alpha 0.1 prepara el launcher visual de aplicaciones (`sineos-launcher` + tema Rofi), con Appfinder como fallback, entradas para Configuración y Pantallas de XFCE, bloqueo de sesión y carpetas frecuentes, y un helper limitado a carpetas conocidas. El usuario instaló y validó Super+R, Chrome y las entradas de Configuración, Pantallas, bloqueo y carpetas. Otras acciones del sistema quedan pendientes.
 
 ## Fase 13 — Certificación final
 

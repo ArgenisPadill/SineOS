@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SineOS — Workspace
+Name[es]=SineOS — Espacio de trabajo
+Exec=/bin/sh /usr/lib/sineos-desktop/sineos-open-folder Workspace
+Icon=folder
+Terminal=false
+Categories=Utility;X-SineOS-Folders;

@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+CONFIG='@CONFIG_PATH@'
+STATE_DIR='@STATE_DIR@'
+PREVIOUS='@PREVIOUS_COMPOSITING@'
+CHANNEL=xfwm4
+PROPERTY=/general/use_compositing
+
+if [ "${XDG_SESSION_TYPE:-}" != x11 ]; then
+    exit 0
+fi
+
+pid=$(pgrep -x picom 2>/dev/null | head -n 1 || true)
+if [ -n "$pid" ]; then
+    printf '%s\n' "$pid" > "$STATE_DIR/picom.pid"
+    exit 0
+fi
+
+if ! xfconf-query -c "$CHANNEL" -p "$PROPERTY" -s false >/dev/null 2>&1; then
+    exit 1
+fi
+
+if picom --daemon --config "$CONFIG"; then
+    sleep 1
+    pid=$(pgrep -x picom 2>/dev/null | head -n 1 || true)
+    if [ -n "$pid" ]; then
+        printf '%s\n' "$pid" > "$STATE_DIR/picom.pid"
+        exit 0
+    fi
+fi
+
+# Restore the pre-SDE XFWM compositor setting if Picom cannot start.
+xfconf-query -c "$CHANNEL" -p "$PROPERTY" -s "$PREVIOUS" >/dev/null 2>&1 || true
+exit 1

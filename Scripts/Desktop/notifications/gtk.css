@@ -1,0 +1,32 @@
+/* SineOS Alpha 0.1 notification theme for xfce4-notifyd. */
+#XfceNotifyWindow {
+    background-color: rgba(16, 24, 34, 0.97);
+    color: #e6edf3;
+    border: 1px solid #3b82f6;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+#XfceNotifyWindow label {
+    color: #e6edf3;
+}
+
+#XfceNotifyWindow label#summary {
+    font-weight: 700;
+}
+
+#XfceNotifyWindow label#body {
+    color: #b9c5d2;
+}
+
+#XfceNotifyWindow button {
+    color: #e6edf3;
+    background-color: #182536;
+    border: 1px solid #31445a;
+    border-radius: 7px;
+}
+
+#XfceNotifyWindow button:hover {
+    background-color: #1b3554;
+    border-color: #22c7e8;
+}

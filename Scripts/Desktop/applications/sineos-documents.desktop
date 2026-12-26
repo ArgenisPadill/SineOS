@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SineOS — Documents
+Name[es]=SineOS — Documentos
+Exec=/bin/sh /usr/lib/sineos-desktop/sineos-open-folder Documents
+Icon=folder-documents
+Terminal=false
+Categories=Utility;X-SineOS-Folders;
